@@ -1,6 +1,5 @@
 const { expect } = require("chai");
 const { userClient } = require("../../src/client");
-const User = require("../../src/models/user");
 
 describe("user-service", () => {
   describe("registerUser", () => {

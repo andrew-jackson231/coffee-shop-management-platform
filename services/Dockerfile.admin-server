@@ -12,7 +12,7 @@ WORKDIR /app/admin-service
 
 COPY admin-service/package*.json .
 
-RUN npm install
+RUN npm install --only=prod
 
 COPY admin-service/src ./src
 
