@@ -1,20 +1,21 @@
-# Use an official Node.js runtime as a base image
-FROM node:14
+FROM node:14-alpine
 
-# Set the working directory inside the container
-WORKDIR /app/menu-service
+WORKDIR /app/shared
 
-# Copy the package.json and package-lock.json to the working directory
-COPY package*.json ./
+COPY shared/package*.json .
 
-# Install application dependencies
 RUN npm install
 
-# Copy all application files to the working directory
-COPY . .
+COPY shared/ .
 
-# Expose the gRPC server port
+WORKDIR /app/menu-service
+
+COPY menu-service/package*.json .
+
+RUN npm install --only=prod
+
+COPY menu-service/src ./src
+
 EXPOSE 5051
 
-# Start the gRPC server
-CMD ["node", "server.js"]
+CMD ["node", "src/server.js"]
