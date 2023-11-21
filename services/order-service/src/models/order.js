@@ -51,6 +51,14 @@ const orderDocument = {
         description: "The subtotal for this menu item (quantity * price).",
         set: (value) => parseFloat(value.toFixed(2)),
       },
+      discountedValue: {
+        type: "Number",
+        requied: true,
+        default: 0,
+        description:
+          "The discounted total for this menu item (discounted_value).",
+        set: (value) => parseFloat(value.toFixed(2)),
+      },
     },
   },
   totalAmount: {
@@ -58,6 +66,22 @@ const orderDocument = {
     required: true,
     description:
       "The total amount for the order, including all ordered items and discounts.",
+    set: (value) => parseFloat(value.toFixed(2)),
+  },
+  totalDiscountedAmount: {
+    type: "Number",
+    required: true,
+    default: 0,
+    description:
+      "The discounted total amount for the order, including all ordered items and discounts.",
+    set: (value) => parseFloat(value.toFixed(2)),
+  },
+  taxAmount: {
+    type: "Number",
+    required: true,
+    default: 0,
+    description:
+      "The tax amount for the order, including all ordered items and discounts.",
     set: (value) => parseFloat(value.toFixed(2)),
   },
   orderStatus: {
@@ -112,22 +136,10 @@ const orderDocument = {
       },
     },
   },
-  promotionsApplied: {
-    type: "Object",
-    description:
-      "An array of objects representing promotions applied to the order.",
-    items: [
-      {
-        promoCode: {
-          type: "String",
-          description: "The promotion code applied to the order.",
-        },
-        discountPercentage: {
-          type: "Number",
-          description: "The discount amount applied to the order.",
-        },
-      },
-    ],
+  promoCodeUsed: {
+    type: "String",
+    default: "",
+    description: "The ID of the promo code used for the order.",
   },
 };
 
